@@ -9,9 +9,9 @@ document.addEventListener("DOMContentLoaded", () => {
         const hinge = root.dataset.hinge || "top";
         const trigger = root.dataset.trigger || "mount";
 
-        const duration = 650;
-        const stagger = 35;
-        const angle = 92;
+        const duration = 520;
+        const stagger = 14;
+        const angle = 78;
 
         const hinges = {
             top: ["X", -1],
@@ -26,6 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
             Math.min(max, Math.max(min, value));
 
         const ease = value => 1 - Math.pow(1 - value, 3);
+
+        root.setAttribute("aria-label", text);
 
         const visual = document.createElement("span");
         visual.className = "fold-text-visual";
