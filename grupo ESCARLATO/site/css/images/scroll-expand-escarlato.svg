@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" fill="none">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#090909"/><stop offset=".55" stop-color="#171313"/><stop offset="1" stop-color="#050505"/></linearGradient>
+  <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(740 420 -390 685 1310 410)" gradientUnits="userSpaceOnUse"><stop stop-color="#8B0A0A" stop-opacity=".75"/><stop offset="1" stop-color="#8B0A0A" stop-opacity="0"/></radialGradient>
+  <linearGradient id="metal" x1="360" y1="180" x2="1540" y2="930" gradientUnits="userSpaceOnUse"><stop stop-color="#D01818" stop-opacity=".65"/><stop offset=".5" stop-color="#9AA3AD" stop-opacity=".13"/><stop offset="1" stop-color="#D01818" stop-opacity=".04"/></linearGradient>
+  <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse"><path d="M64 0H0V64" stroke="#DCDCDC" stroke-opacity=".08" stroke-width="1"/></pattern>
+  <filter id="blur"><feGaussianBlur stdDeviation="48"/></filter>
+</defs>
+<path fill="url(#bg)" d="M0 0h1920v1080H0z"/>
+<path fill="url(#glow)" d="M0 0h1920v1080H0z"/>
+<path fill="url(#grid)" d="M0 0h1920v1080H0z"/>
+<ellipse cx="1330" cy="560" rx="330" ry="260" fill="#A10D0D" fill-opacity=".2" filter="url(#blur)"/>
+<g stroke="url(#metal)" stroke-width="2">
+  <path d="M960 120 1510 440v360L960 1120 410 800V440L960 120Z"/>
+  <path d="M960 220 1420 486v268L960 1020 500 754V486L960 220Z"/>
+  <path d="M960 320 1330 534v172L960 920 590 706V534L960 320Z"/>
+  <path d="M960 120v1000M410 440l1100 360M1510 440 410 800"/>
+</g>
+<g fill="#D01818">
+  <circle cx="960" cy="120" r="7"/><circle cx="1510" cy="440" r="7"/><circle cx="1510" cy="800" r="7"/><circle cx="960" cy="1120" r="7"/><circle cx="410" cy="800" r="7"/><circle cx="410" cy="440" r="7"/>
+</g>
+<g stroke="#DCDCDC" stroke-opacity=".2">
+  <path d="M0 880h1920M0 920h1920M0 960h1920"/>
+  <path d="M160 0v1080M200 0v1080M240 0v1080"/>
+</g>
+<text x="145" y="180" fill="#DCDCDC" fill-opacity=".38" font-family="Arial,sans-serif" font-size="22" letter-spacing="10">ESCARLATO / DIGITAL SYSTEMS</text>
+<text x="145" y="940" fill="#D01818" fill-opacity=".6" font-family="Arial,sans-serif" font-size="18" letter-spacing="7">TECHNOLOGY WITH PURPOSE</text>
+</svg>
