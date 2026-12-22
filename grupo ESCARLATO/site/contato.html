@@ -83,8 +83,21 @@
                 <label for="message">Conte um pouco sobre sua ideia</label>
                 <textarea id="message" name="message" rows="5" placeholder="O que sua empresa precisa?"></textarea>
 
-                <button type="submit" class="button form-button">
-                    Preparar mensagem <span>↗</span>
+                <button type="submit" class="fold-send form-button" id="foldSend" data-state="ready" aria-label="Preparar mensagem">
+                    <span class="fold-send__surface" aria-hidden="true"></span>
+                    <span class="fold-send__row" aria-hidden="true">
+                        <span class="fold-send__tile">
+                            <svg class="fold-send__paper" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="M4 14.2 27 4.5 18.2 27l-4.1-9.1L4 14.2Z" fill="currentColor" fill-opacity=".2" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+                                <path d="m14.1 17.9 7.1-7.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                            <svg class="fold-send__status" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="m6 16 7 7L26 9" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </span>
+                        <span class="fold-send__label">Preparar mensagem</span>
+                    </span>
+                    <span class="fold-send__sr" role="status" aria-live="polite"></span>
                 </button>
 
                 <p class="form-notice" id="formNotice">
