@@ -2008,3 +2008,34 @@ body { background:var(--charcoal); color:var(--ice); font-family:'DM Sans',Arial
     .reveal-ready { opacity:1; transform:none; transition:none; }
     .hero-art__video { transform:none; }
 }
+
+
+/* COMMERCIAL DIRECTION — ESCARLATO */
+.editorial-hero { min-height:min(760px,calc(100svh - 94px)); }
+.hero-layout { grid-template-columns:minmax(0,1.12fr) minmax(330px,.88fr); gap:clamp(42px,7vw,110px); }
+.editorial-hero h1 { max-width:850px; font-size:clamp(54px,7.4vw,104px); }
+.editorial-hero h1 em { color:#D01818; }
+.hero-bottom { align-items:flex-start; flex-direction:column; gap:25px; margin-top:38px; }
+.hero-bottom p { max-width:480px; color:#B8B8B8; }
+.hero-action { padding:13px 0 10px; font-weight:600; }
+.project-sheet { min-height:470px; max-height:560px; aspect-ratio:auto; padding:25px 27px; background:#171717; border:1px solid rgba(220,220,220,.17); isolation:isolate; }
+.project-sheet:before { content:""; position:absolute; inset:0; z-index:-1; opacity:.22; background:linear-gradient(90deg,transparent 49.8%,rgba(220,220,220,.16) 50%,transparent 50.2%),linear-gradient(rgba(220,220,220,.12) 1px,transparent 1px); background-size:100% 100%,100% 46px; mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 85%,transparent); }
+.project-sheet:after { content:none; }
+.project-sheet__body { display:flex; flex:1; flex-direction:column; justify-content:center; padding:35px 0; }
+.project-sheet__index,.project-sheet__note>span { color:#9AA3AD; font-size:9px; letter-spacing:.16em; font-weight:600; }
+.project-sheet__body ol { list-style:none; margin:25px 0 34px; border-top:1px solid rgba(220,220,220,.16); }
+.project-sheet__body li { display:flex; align-items:center; gap:18px; padding:17px 0; border-bottom:1px solid rgba(220,220,220,.16); color:#F4F4F5; font-size:clamp(14px,1.3vw,17px); }
+.project-sheet__body li span { color:#D01818; font-size:10px; letter-spacing:.1em; }
+.project-sheet__note { display:grid; gap:9px; max-width:300px; }
+.project-sheet__note strong { color:#F4F4F5; font-size:17px; line-height:1.45; font-weight:500; }
+.project-sheet .hero-art__top,.project-sheet .hero-art__bottom { color:#9AA3AD; }
+.statement-bar { background:#171717; color:#DCDCDC; border-top:1px solid rgba(220,220,220,.12); border-bottom:1px solid rgba(220,220,220,.12); }
+.statement-separator { color:#D01818; }
+.services-grid { border-top:1px solid rgba(220,220,220,.2); }
+.service-icon { display:none; }
+.service-featured { background:transparent; }
+.final-cta { background:#8B0A0A; }
+.final-cta .button-light { background:#F4F4F5; border-color:#F4F4F5; color:#0E0E0E; }
+.final-cta .button-light:hover { background:transparent; color:#F4F4F5; }
+@media(max-width:850px) { .editorial-hero { min-height:0; } .hero-layout { grid-template-columns:1fr; gap:42px; padding:8vh 0 6vh; } .project-sheet { min-height:390px; max-height:none; aspect-ratio:auto; } }
+@media(max-width:600px) { .editorial-hero { padding-top:22px; } .hero-layout { gap:34px; padding:8vh 0 6vh; } .editorial-hero h1 { font-size:clamp(48px,13vw,72px); } .hero-bottom { margin-top:28px; gap:20px; } .project-sheet { min-height:370px; padding:20px; } .project-sheet__body { padding:25px 0; } .project-sheet__body li { font-size:14px; } .hero-index { font-size:8px; letter-spacing:.1em; } }
