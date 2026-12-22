@@ -160,24 +160,60 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-    // FORMULÁRIO DE CONTATO
+    // FORMULÁRIO DE CONTATO + FOLDSEND NATIVO
 
     const contactForm = document.querySelector("#contactForm");
 
     if (contactForm) {
+        const sendButton = document.querySelector("#foldSend");
+        const notice = document.querySelector("#formNotice");
+        const label = sendButton.querySelector(".fold-send__label");
+        const status = sendButton.querySelector(".fold-send__sr");
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let locked = false;
+        let resetTimer;
+
+        const resetButton = () => {
+            sendButton.dataset.state = "ready";
+            sendButton.disabled = false;
+            sendButton.setAttribute("aria-label", "Preparar mensagem");
+            label.textContent = "Preparar mensagem";
+            status.textContent = "";
+            locked = false;
+        };
+
         contactForm.addEventListener("submit", event => {
             event.preventDefault();
+            if (!contactForm.reportValidity() || locked) return;
 
-            if (!contactForm.reportValidity()) {
+            locked = true;
+            clearTimeout(resetTimer);
+            sendButton.disabled = true;
+            sendButton.dataset.state = "fold";
+            sendButton.setAttribute("aria-label", "Preparando dados");
+            status.textContent = "Preparando dados";
+            notice.textContent = "Validando os dados do formulário...";
+            notice.style.color = "#909595";
+
+            const finishPreparation = () => {
+                sendButton.dataset.state = "done";
+                sendButton.setAttribute("aria-label", "Dados preparados");
+                label.textContent = "Dados preparados";
+                status.textContent = "Dados preparados";
+                notice.textContent = "Dados validados. O envio ainda não foi realizado: conecte um canal oficial de atendimento para concluir o formulário.";
+                notice.style.color = "#909595";
+                resetTimer = window.setTimeout(resetButton, 2100);
+            };
+
+            if (reduceMotion) {
+                finishPreparation();
                 return;
             }
 
-            const notice = document.querySelector("#formNotice");
-
-            notice.textContent =
-                "Seus dados foram preenchidos. O formulário ainda precisa ser conectado ao canal oficial da ESCARLATO.";
-
-            notice.style.color = "#9A0101";
+            window.setTimeout(() => {
+                sendButton.dataset.state = "fly";
+                window.setTimeout(finishPreparation, 570);
+            }, 480);
         });
     }
 
