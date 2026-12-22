@@ -17,19 +17,23 @@
         <img src="css/images/grupo-escarlato-minusculo-regua-transparente.svg" alt="Grupo ESCARLATO">
     </a>
 
-    <nav class="nav">
-        <a href="index.html">Início</a>
-        <a href="sobre.html" class="active">Sobre</a>
-        <a href="index.html#servicos">Serviços</a>
-        <a href="contato.html" class="nav-cta" data-magnet><span class="magnet-inner">Contato ↗</span></a>
-    </nav>
+        <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+        <span class="menu-toggle__label">MENU</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+<nav class="nav" id="primary-navigation" aria-label="Navegação principal">
+<a href="index.html">Início</a>
+<a href="sobre.html" aria-current="page" class="active">Sobre</a>
+<a href="index.html#servicos">Serviços</a>
+<a href="contato.html" class="nav-cta" data-magnet><span class="magnet-inner">Contato ↗</span></a>
+</nav>
 </header>
 
-<main>
+<main id="conteudo">
 
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <section class="page-hero">
         <span class="eyebrow">GRUPO ESCARLATO / INSTITUCIONAL</span>
-        <h1>Construindo o futuro digital dos negócios.</h1>
+        <h1>Tecnologia acessível para negócios que querem se apresentar melhor.</h1>
         <p>
             Somos uma agência de tecnologia em construção,
             com o propósito de tornar soluções digitais profissionais
