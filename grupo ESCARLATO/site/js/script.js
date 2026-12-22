@@ -217,6 +217,140 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+
+    // SCROLL EXPAND — EXPANSÃO DA MÍDIA CONFORME A ROLAGEM
+
+    document.querySelectorAll("[data-scroll-expand]").forEach(root => {
+        const track = root.querySelector(".scroll-expand__track");
+        const stage = root.querySelector(".scroll-expand__stage");
+        const frame = root.querySelector(".scroll-expand__frame");
+        const media = root.querySelector(".scroll-expand__media");
+        const title = root.querySelector(".scroll-expand__title");
+        const overlay = root.querySelector(".scroll-expand__overlay");
+        const scrim = root.querySelector(".scroll-expand__scrim");
+        const hint = root.querySelector(".scroll-expand__hint");
+
+        if (!track || !stage || !frame || !media) return;
+
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const settings = {
+            startWidth: 42,
+            startHeight: 58,
+            startRadius: 24,
+            endRadius: 0,
+            mediaZoom: 1.18,
+            scrollDistance: 1.15,
+            holdDistance: .28,
+            smoothing: .11,
+            overlayScrim: .48
+        };
+
+        let stageHeight = 0;
+        let current = 0;
+        let target = 0;
+        let raf = 0;
+        let lastTime = 0;
+
+        const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+        const smoothstep = (a, b, value) => {
+            const t = clamp((value - a) / (b - a || 1e-6), 0, 1);
+            return t * t * (3 - 2 * t);
+        };
+
+        const measure = () => {
+            stageHeight = window.innerHeight;
+            stage.style.height = stageHeight + "px";
+            track.style.height = stageHeight * (1 + settings.scrollDistance + settings.holdDistance) + "px";
+            stage.style.setProperty("--se-title-size", clamp(root.clientWidth * .067, 32, 84) + "px");
+        };
+
+        const readProgress = () => {
+            const top = track.getBoundingClientRect().top;
+            return clamp(-top / (stageHeight * settings.scrollDistance), 0, 1);
+        };
+
+        const applyProgress = progress => {
+            const eased = smoothstep(0, 1, progress);
+            const width = settings.startWidth + (100 - settings.startWidth) * eased;
+            const height = settings.startHeight + (100 - settings.startHeight) * eased;
+            const insetX = Math.max(0, (100 - width) / 2);
+            const insetY = Math.max(0, (100 - height) / 2);
+            const radius = settings.startRadius + (settings.endRadius - settings.startRadius) * eased;
+
+            frame.style.clipPath = `inset(${insetY}% ${insetX}% ${insetY}% ${insetX}% round ${radius}px)`;
+            media.style.transform = `scale(${settings.mediaZoom + (1 - settings.mediaZoom) * eased})`;
+
+            const scrimProgress = settings.overlayScrim * eased;
+            scrim.style.opacity = scrimProgress;
+
+            const titleOut = smoothstep(.4, .88, progress);
+            title.style.opacity = 1 - titleOut;
+            title.style.transform = `translate3d(0, ${-28 * titleOut}px, 0) scale(${1 + .06 * titleOut})`;
+
+            const hintOut = smoothstep(0, .12, progress);
+            hint.style.opacity = 1 - hintOut;
+            hint.style.transform = `translate3d(0, ${8 * hintOut}px, 0)`;
+
+            const contentIn = smoothstep(.68, 1, progress);
+            overlay.style.opacity = contentIn;
+            overlay.style.transform = `translate3d(0, ${18 * (1 - contentIn)}px, 0)`;
+        };
+
+        const tick = now => {
+            raf = 0;
+            const dt = lastTime ? Math.min((now - lastTime) / 1000, 1 / 30) : 1 / 60;
+            lastTime = now;
+            const factor = 1 - Math.exp(-dt / settings.smoothing);
+            current += (target - current) * factor;
+
+            if (Math.abs(target - current) < .0004) current = target;
+            applyProgress(current);
+
+            if (current !== target) raf = requestAnimationFrame(tick);
+            else lastTime = 0;
+        };
+
+        const onScroll = () => {
+            target = readProgress();
+            if (reduceMotion) {
+                current = target;
+                applyProgress(current);
+                return;
+            }
+            if (!raf) raf = requestAnimationFrame(tick);
+        };
+
+        const onResize = () => {
+            measure();
+            target = readProgress();
+            current = target;
+            applyProgress(current);
+        };
+
+        measure();
+        target = readProgress();
+        current = reduceMotion ? 1 : target;
+        applyProgress(current);
+
+        window.addEventListener("scroll", onScroll, { passive: true });
+        window.addEventListener("resize", onResize);
+        const observer = new ResizeObserver(onResize);
+        observer.observe(root);
+
+        if (reduceMotion) {
+            current = 1;
+            target = 1;
+            applyProgress(1);
+        }
+
+        root._scrollExpandCleanup = () => {
+            if (raf) cancelAnimationFrame(raf);
+            window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("resize", onResize);
+            observer.disconnect();
+        };
+    });
+
     // MAGNET — INTERAÇÃO MAGNÉTICA NATIVA
 
     const magnetItems = Array.from(document.querySelectorAll("[data-magnet]"))
