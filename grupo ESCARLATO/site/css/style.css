@@ -1539,3 +1539,27 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 @media (prefers-reduced-motion: reduce) {
     .fold-send, .fold-send *, .fold-send::before, .fold-send::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+
+/* =========================================================
+   MAGNET — ÁREA FIXA + CONTEÚDO MAGNÉTICO
+========================================================= */
+[data-magnet] {
+    position: relative;
+}
+[data-magnet] .magnet-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    will-change: transform;
+    transform: translate3d(0, 0, 0);
+}
+[data-magnet][data-magnet-active] {
+    z-index: 2;
+}
+@media (prefers-reduced-motion: reduce) {
+    [data-magnet] .magnet-inner {
+        transform: none !important;
+        will-change: auto;
+    }
+}
