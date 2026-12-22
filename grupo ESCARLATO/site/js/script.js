@@ -175,7 +175,7 @@ document.addEventListener("DOMContentLoaded", () => {
             notice.textContent =
                 "Seus dados foram preenchidos. O formulário ainda precisa ser conectado ao canal oficial da ESCARLATO.";
 
-            notice.style.color = "#D01818";
+            notice.style.color = "#9A0101";
         });
     }
 
