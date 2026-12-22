@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 /* =====================================
    ESCARLATO — DESIGN SYSTEM
@@ -1814,7 +1815,7 @@ body { background: var(--charcoal); color: var(--ice); font-family: "Helvetica N
    ESCARLATO — EDITORIAL ART DIRECTION / 2026
    Paleta original preservada: #650A0B #040101 #909595 #9A0101
 ========================================================= */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 :root {
   --charcoal:#040101; --graphite:#0D0B0B; --red:#650A0B; --red-bright:#9A0101;
   --steel:#55595A; --titanium:#909595; --mist:#D5D5D2; --ice:#F1EFEC;
