@@ -17,17 +17,21 @@
         <img src="css/images/grupo-escarlato-minusculo-regua-transparente.svg" alt="Grupo ESCARLATO">
     </a>
 
-    <nav class="nav">
-        <a href="index.html" class="active">Início</a>
-        <a href="sobre.html">Sobre</a>
-        <a href="#servicos">Serviços</a>
-        <a href="contato.html" class="nav-cta">Solicitar orçamento <span>↗</span></a>
-    </nav>
+        <button class="menu-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false">
+        <span class="menu-toggle__label">MENU</span><span class="menu-toggle__icon" aria-hidden="true"><i></i><i></i></span>
+    </button>
+<nav class="nav" id="primary-navigation" aria-label="Navegação principal">
+<a href="index.html" aria-current="page" class="active">Início</a>
+<a href="sobre.html">Sobre</a>
+<a href="#servicos">Serviços</a>
+<a href="contato.html" class="nav-cta">Solicitar orçamento <span>↗</span></a>
+</nav>
 </header>
 
-<main>
+<main id="conteudo">
 
 
+    <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
     <section class="editorial-hero">
         <div class="hero-index"><span>ESTÚDIO DIGITAL INDEPENDENTE</span><span>APUCARANA · PR / BRASIL</span></div>
         <div class="hero-layout">
@@ -48,10 +52,10 @@
                         <li><span>02</span> Produtos e serviços</li>
                         <li><span>03</span> Como entrar em contato</li>
                     </ol>
-                    <div class="project-sheet__note"><span>ENTREGA</span><strong>Um site claro, responsivo e alinhado ao seu negócio.</strong></div>
+                    <div class="project-sheet__note"><span>ENTREGA</span><strong>Uma apresentação profissional, adaptada a celulares e organizada para facilitar o contato.</strong></div>
                 </div>
                 <div class="hero-art__bottom"><span>ESCOPO DEFINIDO COM VOCÊ</span><span>ESCARLATO / PR</span></div>
-            </aside>      </div>
+            </aside>
         </div>
         <div class="hero-index hero-index--bottom"><span>PARA PEQUENAS EMPRESAS E COMÉRCIOS.</span><a href="#servicos">CONHEÇA OS SERVIÇOS <span>↓</span></a></div>
     </section>
@@ -74,7 +78,7 @@
 
         <div class="intro-copy">
             <p>
-                A ESCARLATO está estruturando sua atuação em desenvolvimento web para pequenas empresas e comércios, começando por Apucarana.
+                A ESCARLATO inicia sua atuação em Apucarana, atendendo pequenas empresas e comércios que precisam apresentar melhor seus produtos e serviços na internet.
             </p>
 
             <p>
@@ -93,15 +97,15 @@
                 <h2>Escolha o formato que atende ao seu objetivo.</h2>
             </div>
             <p>
-                Do site completo à página de uma campanha: cada entrega tem um objetivo e um escopo definido.
+                Do site institucional à página de campanha: definimos o que será entregue antes de iniciar o desenvolvimento.
             </p>
         </div>
 
-        <div class="services-grid">
+        <div class="services-grid" aria-label="Serviços de desenvolvimento web">
 
             <article class="service-card service-featured">
                 <span class="service-number">01 / PRINCIPAL</span>
-                <div class="service-icon">⌘</div>
+                
                 <h3>Sites institucionais</h3>
                 <p>
                     Apresente sua empresa, seus serviços, sua história
@@ -112,7 +116,7 @@
 
             <article class="service-card">
                 <span class="service-number">02 / COMERCIAL</span>
-                <div class="service-icon">↗</div>
+                
                 <h3>Sites comerciais</h3>
                 <p>
                     Uma presença digital voltada à divulgação de produtos,
@@ -123,7 +127,7 @@
 
             <article class="service-card">
                 <span class="service-number">03 / OBJETIVO</span>
-                <div class="service-icon">▤</div>
+                
                 <h3>Páginas de apresentação</h3>
                 <p>
                     Páginas diretas para apresentar campanhas,
@@ -134,7 +138,7 @@
 
             <article class="service-card service-future">
                 <span class="service-number">04 / FUTURO</span>
-                <div class="service-icon">⌘</div>
+                
                 <h3>Softwares e tecnologia</h3>
                 <p>
                     Expansão planejada para softwares e outras
