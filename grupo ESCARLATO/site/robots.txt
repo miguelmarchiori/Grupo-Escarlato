@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://grupo-escarlato.vercel.app/sitemap.xml
