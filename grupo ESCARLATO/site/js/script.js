@@ -1,20 +1,30 @@
 (() => {
- const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".navigation");
- if(menu&&nav){menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")==="true";menu.setAttribute("aria-expanded",String(!open));nav.classList.toggle("open",!open)});nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false")}))}
- const panel=document.querySelector("#site-window"),stage=document.querySelector(".preview-stage");
- if(panel&&stage&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&matchMedia("(pointer:fine)").matches){
-  let tx=0,ty=0,rx=0,ry=0,frame=0;
-  stage.addEventListener("pointermove",e=>{const r=stage.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*7;ty=((e.clientY-r.top)/r.height-.5)*-5});
-  stage.addEventListener("pointerleave",()=>{tx=0;ty=0});
-  const animate=()=>{rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;panel.style.transform=`rotateY(${rx}deg) rotateX(${ry}deg)`;frame=requestAnimationFrame(animate)};animate();
- }
- const nodes=[...document.querySelectorAll("[data-node]")],defaults=nodes.map(n=>({left:n.style.left,top:n.style.top}));
- let moved=false;
- nodes.forEach(node=>{node.addEventListener("pointerdown",e=>{if(e.button!==0)return;const parent=panel.getBoundingClientRect(),r=node.getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;node.classList.add("is-dragging");node.setPointerCapture(e.pointerId);const hint=document.querySelector("#drag-hint");if(hint)hint.style.opacity="0";const move=ev=>{const x=Math.max(0,Math.min(parent.width-node.offsetWidth,ev.clientX-parent.left-ox));const y=Math.max(0,Math.min(parent.height-node.offsetHeight,ev.clientY-parent.top-oy));node.style.left=x/parent.width*100+"%";node.style.top=y/parent.height*100+"%";moved=true};const up=()=>{node.classList.remove("is-dragging");node.removeEventListener("pointermove",move);node.removeEventListener("pointerup",up)};node.addEventListener("pointermove",move);node.addEventListener("pointerup",up)});});
- document.querySelector("#reset-scene")?.addEventListener("click",()=>{nodes.forEach((n,i)=>{n.style.left=defaults[i].left;n.style.top=defaults[i].top;n.classList.remove("is-dragging")});const hint=document.querySelector("#drag-hint");if(hint)hint.style.opacity="1";moved=false});
- const publish=document.querySelector("#publish-scene");publish?.addEventListener("click",()=>{const active=publish.dataset.active==="true";publish.dataset.active=String(!active);publish.textContent=active?"PUBLICAR ↗":"PUBLICADO ✓";publish.style.color=active?"":"#9ad5a6"});
- document.querySelectorAll(".solution-card").forEach(card=>{const scene=card.querySelector(".card-scene");card.addEventListener("pointermove",e=>{if(!scene)return;const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;const browser=scene.querySelector(".mini-browser"),sheet=scene.querySelector(".landing-sheet"),orb=scene.querySelector(".cursor-orb"),items=scene.querySelectorAll(".catalog-item");if(browser)browser.style.transform=`translate(${x*9}px,${y*-7}px)`;if(sheet)sheet.style.transform=`translate(calc(-50% + ${x*12}px),calc(-40% + ${y*-10}px)) rotate(${-5+x*3}deg)`;if(orb)orb.style.transform=`translate(${x*22}px,${y*16}px)`;items.forEach((item,i)=>item.style.translate=`${x*(i+1)*5}px ${y*(i+1)*-4}px`)});card.addEventListener("pointerleave",()=>{const browser=scene?.querySelector(".mini-browser"),sheet=scene?.querySelector(".landing-sheet"),orb=scene?.querySelector(".cursor-orb"),items=scene?.querySelectorAll(".catalog-item");if(browser)browser.style.transform="";if(sheet)sheet.style.transform="";if(orb)orb.style.transform="";items?.forEach(item=>item.style.translate="")})});
- const targets=document.querySelectorAll(".section-intro,.solution-card,.method-head,.method-steps article,.contact-layout");if("IntersectionObserver"in window&&!matchMedia("(prefers-reduced-motion: reduce)").matches){targets.forEach(el=>el.classList.add("reveal"));const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");io.unobserve(entry.target)}}),{threshold:.12});targets.forEach(el=>io.observe(el))}
- const form=document.querySelector("#contact-form");form?.addEventListener("submit",e=>{e.preventDefault();if(!form.reportValidity())return;const d=new FormData(form),subject=encodeURIComponent("Contato pelo site — Grupo ESCARLATO"),body=encodeURIComponent("Nome: "+d.get("name")+"\nE-mail: "+d.get("email")+"\n\nProjeto:\n"+d.get("project"));const note=document.querySelector("#form-note");if(note)note.textContent="Abrindo seu aplicativo de e-mail…";location.href="mailto:?subject="+subject+"&body="+body});
- const year=document.querySelector("#year");if(year)year.textContent=new Date().getFullYear();
+  const toggle = document.querySelector(".menu-toggle");
+  const navigation = document.querySelector(".navigation");
+  function closeMenu() {
+    navigation?.classList.remove("open");
+    toggle?.setAttribute("aria-expanded", "false");
+  }
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") === "true";
+    navigation?.classList.toggle("open", !open);
+    toggle.setAttribute("aria-expanded", String(!open));
+  });
+  navigation?.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+  matchMedia("(min-width: 801px)").addEventListener("change", closeMenu);
+  const form = document.querySelector("#contact-form");
+  form?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const subject = encodeURIComponent("Contato pelo site — Grupo ESCARLATO");
+    const body = encodeURIComponent("Nome: " + data.get("name") + "\nE-mail: " + data.get("email") + "\n\nProjeto:\n" + data.get("project"));
+    location.href = "mailto:?subject=" + subject + "&body=" + body;
+  });
 })();
