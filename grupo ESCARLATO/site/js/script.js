@@ -34,24 +34,6 @@
       artwork.style.removeProperty("--tilt-y");
     });
   }
-  const artButtons = [...document.querySelectorAll("[data-art-button]")];
-  const scenes = [...document.querySelectorAll("[data-art]")];
-  const artLink = document.querySelector(".play-link");
-  const destinations = [
-    ["#institucional", "Conhecer site institucional"],
-    ["#comercial", "Conhecer site comercial"],
-    ["#apresentacao", "Conhecer página de apresentação"]
-  ];
-  artButtons.forEach(button => button.addEventListener("click", () => {
-    const selected = button.dataset.artButton;
-    artButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-    scenes.forEach(scene => scene.classList.toggle("active", scene.dataset.art === selected));
-    const destination = destinations[Number(selected)];
-    if (artLink && destination) {
-      artLink.setAttribute("href", destination[0]);
-      artLink.textContent = destination[1];
-    }
-  }));
   const project = document.querySelector("#project");
   let suggested = "";
   document.querySelectorAll("[data-service]").forEach(link => {
