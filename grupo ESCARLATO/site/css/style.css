@@ -3627,7 +3627,7 @@ textarea:focus-visible {
 .agency-hero {
   width: min(88%, var(--content));
   min-height: 0;
-  padding-block: clamp(32px, 4vh, 46px) clamp(48px, 5vh, 66px);
+  padding-block: 10px clamp(48px, 5vh, 66px);
   grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
   gap: clamp(38px, 5.8vw, 82px);
 }
