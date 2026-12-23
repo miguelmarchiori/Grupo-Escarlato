@@ -17,7 +17,18 @@
       toggle.focus();
     }
   });
-  matchMedia("(min-width: 801px)").addEventListener("change", closeMenu);
+  matchMedia("(min-width: 761px)").addEventListener("change", closeMenu);
+  const project = document.querySelector("#project");
+  let suggested = "";
+  document.querySelectorAll("[data-service]").forEach(link => {
+    link.addEventListener("click", () => {
+      if (!project) return;
+      if (!project.value.trim() || project.value === suggested) {
+        suggested = "Interesse em " + link.dataset.service + ".";
+        project.value = suggested;
+      }
+    });
+  });
   const form = document.querySelector("#contact-form");
   form?.addEventListener("submit", event => {
     event.preventDefault();
