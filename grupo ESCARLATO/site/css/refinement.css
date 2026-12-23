@@ -102,12 +102,7 @@ footer p{margin:5px 0 0;color:var(--fog)}
 .sculpture{display:block;width:100%;height:100%}
 .art-scene{opacity:0;transform:translateY(9px);transition:opacity .24s ease,transform .3s ease;pointer-events:none}
 .art-scene.active{opacity:1;transform:translateY(0)}
-.play-controls{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.play-controls button{border:1px solid #55555a;background:transparent;color:var(--ice);padding:8px 12px;font-size:14px;cursor:pointer}
-.play-controls button[aria-pressed="true"]{border-color:var(--live);background:var(--live);color:white}
-.play-controls button:hover{border-color:#ff7777}
-.play-link{display:inline-block;margin-top:12px;color:var(--fog);font-size:14px;text-decoration:underline;text-underline-offset:4px}
-.play-link:hover{color:white}
+
 @media(max-width:760px){
  .hero{padding:34px 5% 45px}
  .hero-inner{grid-template-columns:1fr;gap:30px}
@@ -120,3 +115,17 @@ footer p{margin:5px 0 0;color:var(--fog)}
 .artwork{perspective:800px}
 .sculpture{transition:transform .18s ease-out;transform:rotateX(var(--tilt-x,0deg)) rotateY(var(--tilt-y,0deg));transform-origin:center}
 @media(prefers-reduced-motion:reduce){.sculpture{transition:none;transform:none}}
+
+/* A composição muda sozinha a cada cinco segundos. */
+.art-scene{animation:art-cycle 15s ease-in-out infinite;transition:none}
+.art-scene[data-art="1"]{animation-delay:5s}
+.art-scene[data-art="2"]{animation-delay:10s}
+@keyframes art-cycle{
+  0%,28%{opacity:1;transform:translateY(0)}
+  33.33%,99%{opacity:0;transform:translateY(-8px)}
+  100%{opacity:1;transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){
+  .art-scene{animation:none;opacity:0;transform:none}
+  .art-scene[data-art="0"]{opacity:1}
+}
