@@ -74,6 +74,18 @@ document.addEventListener("DOMContentLoaded", () => {
       fields.disabled = false;
     }
 
+    // Links dos formatos preenchem o tipo de projeto no briefing.
+    const requestedType = new URLSearchParams(window.location.search).get("tipo");
+    const projectTypeField = form.elements.namedItem("projectType");
+
+    if (
+      requestedType &&
+      projectTypeField &&
+      Array.from(projectTypeField.options).some(option => option.value === requestedType)
+    ) {
+      projectTypeField.value = requestedType;
+    }
+
     const getValue = name => {
       const field = form.elements.namedItem(name);
       return field ? field.value.trim() : "";
