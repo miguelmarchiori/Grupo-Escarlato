@@ -462,11 +462,7 @@ textarea:focus-visible {
   overflow: hidden;
   border-top: 1px solid var(--line-strong);
   border-bottom: 1px solid var(--line-strong);
-  background:
-    linear-gradient(rgba(144, 149, 149, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(144, 149, 149, 0.055) 1px, transparent 1px);
   background-color: var(--ink-soft);
-  background-size: 36px 36px;
 }
 
 .hero-visual::after {
@@ -1701,7 +1697,7 @@ textarea:focus-visible {
   border: 1px solid rgba(241, 239, 236, 0.2);
   background: #e9e4dc;
   color: #211d19;
-  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.28);
+  box-shadow: none;
 }
 
 .site-window__chrome {
@@ -2613,7 +2609,7 @@ textarea:focus-visible {
   border: 1px solid rgba(241, 239, 236, 0.18);
   background: #e9e4dc;
   color: #29251f;
-  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.3);
+  box-shadow: none;
 }
 
 .hero-device__bar {
@@ -2744,7 +2740,7 @@ textarea:focus-visible {
 .scene-sky {
   position: absolute;
   inset: 0;
-  background: linear-gradient(145deg, #d9d1bd 0%, #b9c0ad 58%, #879382 100%);
+  background: #c9c7b2;
 }
 
 .scene-hill {
@@ -2776,7 +2772,7 @@ textarea:focus-visible {
   width: 48%;
   height: 43%;
   background: #e2d7c4;
-  box-shadow: 0 8px 18px rgba(40, 45, 35, 0.14);
+  box-shadow: none;
 }
 
 .scene-house::before {
